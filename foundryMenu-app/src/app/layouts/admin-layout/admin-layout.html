@@ -1,0 +1,128 @@
+<div class="min-h-screen w-full overflow-x-hidden bg-stone-100 text-stone-900 lg:h-screen lg:overflow-hidden">
+  <div class="flex min-h-screen w-full min-w-0 flex-col lg:h-screen lg:flex-row">
+    <aside class="w-full min-w-0 max-w-full border-b border-stone-800 bg-stone-950 text-white lg:sticky lg:top-0 lg:h-screen lg:w-[20rem] lg:flex-shrink-0 lg:overflow-y-auto lg:border-b-0 lg:border-r xl:w-[22rem]">
+      <div class="border-b border-white/10 px-5 py-5 xl:px-6 xl:py-6">
+        <div class="flex min-w-0 items-start justify-between gap-3">
+          <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+            <img [src]="cafeProfile().logoUrl" [alt]="cafeProfile().name + ' logo'" class="h-14 w-14 rounded-full border border-white/10 bg-white object-cover p-1 xl:h-16 xl:w-16" />
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-[0.3em] text-amber-300">Admin portal</p>
+              <h1 class="mt-2 break-words font-serif text-xl leading-tight sm:text-2xl xl:text-3xl">{{ cafeProfile().name }}</h1>
+              <p class="mt-2 max-w-[14rem] text-sm leading-6 text-stone-400 sm:max-w-xs">
+                {{ cafeProfile().tagline }}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="mobileMenuOpen()"
+            aria-label="Toggle admin navigation"
+            class="inline-flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-white/10 text-white transition hover:border-amber-400 hover:text-amber-300 lg:hidden"
+          >
+            <span class="flex flex-col gap-1.5">
+              <span class="block h-0.5 w-5 bg-current"></span>
+              <span class="block h-0.5 w-5 bg-current"></span>
+              <span class="block h-0.5 w-5 bg-current"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hidden flex-1 flex-col px-5 py-5 lg:flex xl:px-6 xl:py-6">
+        <div class="rounded-[1.5rem] bg-white/5 p-4">
+          <p class="mt-2 text-lg font-semibold">{{ currentUser()?.fullName }}</p>
+          <p class="text-sm text-stone-400">{{ currentUser()?.email }}</p>
+        </div>
+
+        <nav class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+          @for (link of navLinks; track link.path) {
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="bg-amber-500 text-stone-950 border-amber-500"
+              class="rounded-2xl border border-white/10 px-4 py-3 text-sm font-semibold text-stone-200 transition hover:border-amber-400 hover:text-white"
+            >
+              {{ link.label }}
+            </a>
+          }
+        </nav>
+
+        <div class="mt-6 lg:mt-auto lg:pt-6">
+          <button
+            type="button"
+            (click)="logout()"
+            routerLink="/admin/login"
+            class="w-full rounded-full border border-white/10 px-4 py-3 text-sm font-semibold text-stone-200 transition hover:border-red-400 hover:text-white"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      @if (mobileMenuOpen()) {
+        <div class="border-t border-white/10 px-5 py-5 lg:hidden">
+          <div class="rounded-[1.5rem] bg-white/5 p-4">
+            <p class="mt-2 text-lg font-semibold">{{ currentUser()?.fullName }}</p>
+            <p class="text-sm text-stone-400">{{ currentUser()?.email }}</p>
+          </div>
+
+          <nav class="mt-5 grid gap-2">
+            @for (link of navLinks; track link.path) {
+              <a
+                [routerLink]="link.path"
+                routerLinkActive="bg-amber-500 text-stone-950 border-amber-500"
+                (click)="closeMobileMenu()"
+                class="rounded-2xl border border-white/10 px-4 py-3 text-sm font-semibold text-stone-200 transition hover:border-amber-400 hover:text-white"
+              >
+                {{ link.label }}
+              </a>
+            }
+          </nav>
+
+          <div class="mt-5">
+            <button
+              type="button"
+              (click)="logout(); closeMobileMenu()"
+              routerLink="/admin/login"
+              class="w-full rounded-full border border-white/10 px-4 py-3 text-sm font-semibold text-stone-200 transition hover:border-red-400 hover:text-white"
+            >
+              Log Out
+            </button>
+          </div>
+        </div>
+      }
+    </aside>
+
+    <div class="flex w-full min-w-0 flex-1 flex-col lg:h-screen lg:overflow-hidden">
+      <header class="border-b border-stone-200 bg-white/90 px-4 py-4 backdrop-blur sm:px-5 lg:sticky lg:top-0 lg:z-10 xl:px-8 xl:py-5">
+        <div class="flex min-w-0 flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-stone-500">Operations</p>
+          </div>
+          <a
+            routerLink="/"
+            class="inline-flex w-full justify-center rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800 md:w-auto"
+          >
+            Open Customer Site
+          </a>
+        </div>
+      </header>
+
+      <main #contentPanel class="flex-1 w-full min-w-0 p-3 sm:p-5 lg:overflow-y-auto lg:p-6 xl:p-8" (scroll)="onContentScroll($event)">
+        <router-outlet />
+      </main>
+
+      @if (showBackToTop()) {
+        <button
+          type="button"
+          (click)="scrollContentToTop(contentPanel)"
+          class="fixed bottom-6 right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-600 text-lg font-bold text-black shadow-2xl shadow-stone-400/40 transition hover:bg-stone-700 sm:right-6"
+          aria-label="Back to top"
+        >
+          ↑
+        </button>
+      }
+    </div>
+  </div>
+</div>

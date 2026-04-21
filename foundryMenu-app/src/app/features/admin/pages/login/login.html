@@ -1,0 +1,67 @@
+<section class="min-h-screen bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.14),transparent_28%),linear-gradient(180deg,#fffaf1_0%,#fffdf8_45%,#f3ede4_100%)] px-4 py-6 sm:px-6 sm:py-10 lg:grid lg:place-items-center lg:px-8">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-center">
+    <section class="w-full overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-stone-300/50 lg:grid lg:grid-cols-[0.95fr_1.05fr]">
+      <article class="bg-stone-950 px-6 py-8 text-white sm:px-8 sm:py-10 lg:min-h-[44rem] lg:rounded-l-[2rem] lg:px-10 lg:py-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-amber-300">Cafe operations</p>
+        <h1 class="mt-4 font-serif text-4xl leading-tight sm:text-5xl">Admin portal</h1>
+        <p class="mt-4 max-w-md text-sm leading-7 text-stone-300">
+          The admin side controls products, daily specials, and customer orders. This is intentionally separate from the customer portal.
+        </p>
+
+        <div class="mt-8 rounded-[1.75rem] bg-white/5 p-5 sm:mt-10 sm:p-6">
+          <p class="text-sm font-semibold text-amber-300">Demo access</p>
+          <p class="mt-3 text-sm text-stone-300">Username: <span class="font-semibold text-white">{{ demoCredentials.username }}</span></p>
+          <p class="mt-1 text-sm text-stone-300">Password: <span class="font-semibold text-white">{{ demoCredentials.password }}</span></p>
+        </div>
+      </article>
+
+      <article class="px-6 py-8 sm:px-8 sm:py-10 lg:flex lg:min-h-[44rem] lg:flex-col lg:justify-center lg:px-10 lg:py-12">
+        <div class="mx-auto w-full max-w-xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Sign in</p>
+          <h2 class="mt-2 font-serif text-3xl text-stone-900 sm:text-4xl">Manage the cafe</h2>
+          <p class="mt-3 text-sm leading-6 text-stone-600">
+            Sign in to update the menu, manage specials, and keep customer collection orders moving.
+          </p>
+
+          <form class="mt-8 grid gap-5" (ngSubmit)="submit()" #loginForm="ngForm">
+            <label class="grid gap-2">
+              <span class="text-sm font-semibold text-stone-700">Username</span>
+              <input
+                type="text"
+                name="username"
+                [(ngModel)]="credentials.username"
+                required
+                class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none transition focus:border-amber-500"
+              />
+            </label>
+
+            <label class="grid gap-2">
+              <span class="text-sm font-semibold text-stone-700">Password</span>
+              <input
+                type="password"
+                name="password"
+                [(ngModel)]="credentials.password"
+                required
+                class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none transition focus:border-amber-500"
+              />
+            </label>
+
+            @if (loginError) {
+              <div class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {{ loginError }}
+              </div>
+            }
+
+            <button
+              type="submit"
+              [disabled]="loginForm.invalid"
+              class="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:cursor-not-allowed disabled:bg-stone-400"
+            >
+              Sign In
+            </button>
+          </form>
+        </div>
+      </article>
+    </section>
+  </div>
+</section>

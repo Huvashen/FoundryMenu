@@ -1,0 +1,19 @@
+:host {
+  display: block;
+}
+
+.admin-orders-filter-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.admin-orders-filter-row::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 480px) {
+  .admin-order-card {
+    border-radius: 1.25rem;
+  }
+}

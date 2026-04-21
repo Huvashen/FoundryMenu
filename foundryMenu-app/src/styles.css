@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@source "./app/**/*.{html,ts}";
+
+:root {
+  color-scheme: light;
+  --brand-primary: #111827;
+  --brand-accent: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  background: #fffaf1;
+  color: #1c1917;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-accent) 65%, white);
+  color: var(--brand-primary);
+}
+
+a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.16em;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', serif;
+}

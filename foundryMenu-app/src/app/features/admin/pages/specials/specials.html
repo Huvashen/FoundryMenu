@@ -1,0 +1,66 @@
+<section class="grid gap-6">
+  <div class="rounded-[1.75rem] bg-white p-5 shadow-lg shadow-stone-200/60 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Specials management</p>
+    <h1 class="mt-2 font-serif text-3xl text-stone-900 sm:text-4xl">Today&apos;s specials</h1>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-stone-600">
+      Choose which products appear on the dedicated specials page and adjust the discounted amount directly here.
+    </p>
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div class="rounded-2xl bg-stone-100 p-4 text-sm text-stone-700">
+        Turn specials on and off during the day as stock changes.
+      </div>
+      <div class="rounded-2xl bg-stone-100 p-4 text-sm text-stone-700">
+        Save the reduced price you want customers to see.
+      </div>
+      <div class="rounded-2xl bg-stone-100 p-4 text-sm text-stone-700">
+        The customer specials page updates immediately.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-5 xl:grid-cols-2">
+    @for (product of products(); track product.id) {
+      <article class="rounded-[1.75rem] bg-white p-5 shadow-lg shadow-stone-200/60">
+        <div class="flex flex-col gap-4 sm:flex-row">
+          <img [src]="product.imageUrl" [alt]="product.name" class="h-44 w-full rounded-2xl object-cover sm:h-24 sm:w-24" />
+          <div class="flex-1">
+            <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">{{ product.categoryName }}</p>
+                <h2 class="mt-2 text-xl font-semibold text-stone-900">{{ product.name }}</h2>
+              </div>
+              @if (product.isSpecial) {
+                <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">Live special</span>
+              }
+            </div>
+
+            <p class="mt-3 text-sm text-stone-600">{{ product.description }}</p>
+
+            <div class="mt-4 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
+              <label class="grid gap-2">
+                <span class="text-sm font-semibold text-stone-700">Special price</span>
+                <input
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  [ngModel]="displayPrice(product.id, product.specialPrice, product.price)"
+                  (ngModelChange)="setDraftPrice(product.id, $event)"
+                  class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500"
+                />
+              </label>
+
+              <div class="flex flex-wrap gap-2">
+                <button type="button" (click)="saveSpecial(product.id)" class="rounded-full bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-stone-700">
+                  Save Price
+                </button>
+                <button type="button" (click)="toggleSpecial(product.id)" class="rounded-full border border-stone-300 px-4 py-3 text-sm font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800">
+                  {{ product.isSpecial ? 'Remove from Specials' : 'Add to Specials' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

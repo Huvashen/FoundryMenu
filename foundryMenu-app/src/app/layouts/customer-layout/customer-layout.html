@@ -1,0 +1,210 @@
+<div class="min-h-screen bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.18),transparent_32%),linear-gradient(180deg,#fffaf1_0%,#fffdf8_50%,#f6efe3_100%)] text-stone-900">
+  <header class="sticky top-0 z-20 border-b border-stone-200/80 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-5 lg:px-6">
+      <div class="flex flex-col gap-3 sm:gap-4">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-4">
+            <img
+              [src]="cafeProfile().logoUrl"
+              [alt]="cafeProfile().name + ' logo'"
+              class="h-12 w-12 rounded-full border border-stone-200 bg-white object-cover p-1 shadow-sm sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+            />
+            <div>
+              <a routerLink="/" class="font-serif text-xl font-semibold tracking-wide text-amber-950 sm:text-2xl">
+                {{ cafeProfile().name }}
+              </a>
+              <p class="mt-1 text-xs text-stone-600 sm:text-sm">
+                {{ cafeProfile().tagline }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-2 text-xs text-stone-600 sm:grid-cols-2 sm:text-sm lg:flex lg:flex-wrap lg:items-center lg:justify-end">
+            <span class="rounded-full bg-amber-100 px-3 py-1 text-center text-amber-900">
+              {{ cafeProfile().collectionWindow }}
+            </span>
+            <span class="rounded-full bg-stone-100 px-3 py-1 text-center">{{ cafeProfile().pickupLeadTime }}</span>
+            <span class="px-1 text-center">{{ cafeProfile().phoneNumber }}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div class="flex items-center justify-between gap-3 lg:hidden">
+            <a
+              routerLink="/cart"
+              class="rounded-full border border-stone-300 bg-white px-4 py-2 text-center text-sm font-semibold text-stone-900"
+            >
+              Cart ({{ cartCount() }})
+            </a>
+
+            <button
+              type="button"
+              (click)="toggleMobileMenu()"
+              [attr.aria-expanded]="mobileMenuOpen()"
+              aria-label="Toggle navigation menu"
+              class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-stone-300 bg-white text-stone-900 transition hover:border-amber-500 hover:text-amber-800"
+            >
+              <span class="flex flex-col gap-1.5">
+                <span class="block h-0.5 w-5 bg-current"></span>
+                <span class="block h-0.5 w-5 bg-current"></span>
+                <span class="block h-0.5 w-5 bg-current"></span>
+              </span>
+            </button>
+          </div>
+
+          @if (mobileMenuOpen()) {
+            <div class="grid gap-3 rounded-[1.5rem] border border-stone-200 bg-white p-4 shadow-lg shadow-stone-200/50 lg:hidden">
+              <nav class="grid gap-2">
+                @for (link of navLinks; track link.path) {
+                  <a
+                    [routerLink]="link.path"
+                    routerLinkActive="bg-stone-900 text-black border-stone-900"
+                    [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                    (click)="closeMobileMenu()"
+                    class="rounded-2xl border border-stone-300 bg-white px-4 py-3 text-center text-sm font-medium text-stone-700 transition hover:border-amber-600 hover:text-amber-900"
+                  >
+                    {{ link.label }}
+                  </a>
+                }
+              </nav>
+
+              <div class="grid gap-2">
+                <a
+                  routerLink="/specials"
+                  (click)="closeMobileMenu()"
+                  class="rounded-2xl bg-amber-500 px-4 py-3 text-center text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+                >
+                  Today&apos;s Specials
+                </a>
+              </div>
+            </div>
+          }
+
+          <nav class="hidden -mx-1 gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex lg:flex-wrap lg:overflow-visible lg:px-0">
+            @for (link of navLinks; track link.path) {
+              <a
+                [routerLink]="link.path"
+                routerLinkActive="bg-stone-900 text-black border-amber-600"
+                [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+                class="whitespace-nowrap rounded-full border border-stone-300 bg-white px-4 py-2 text-center text-sm font-medium text-stone-700 transition hover:border-amber-600 hover:text-amber-900"
+              >
+                {{ link.label }}
+              </a>
+            }
+          </nav>
+
+          <div class="hidden gap-2 sm:grid-cols-3 xl:flex xl:items-center">
+            <a
+              routerLink="/specials"
+              class="rounded-full bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+            >
+              Today&apos;s Specials
+            </a>
+            <a
+              routerLink="/cart"
+              class="rounded-full border border-stone-300 bg-white px-4 py-2 text-center text-sm font-semibold text-stone-900"
+            >
+              Cart ({{ cartCount() }})
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-5 sm:px-5 sm:py-6 lg:px-6 lg:py-8">
+    <router-outlet />
+  </main>
+
+  @if (orderAlert()) {
+    <div class="pointer-events-none fixed inset-x-0 top-24 z-30 flex justify-center px-4">
+      <div
+        class="pointer-events-auto w-full max-w-xl rounded-[1.5rem] border px-5 py-4 shadow-2xl backdrop-blur"
+        [class.border-emerald-200]="orderAlert()!.tone === 'success'"
+        [class.bg-emerald-50/95]="orderAlert()!.tone === 'success'"
+        [class.text-emerald-950]="orderAlert()!.tone === 'success'"
+        [class.border-stone-200]="orderAlert()!.tone === 'info'"
+        [class.bg-white/95]="orderAlert()!.tone === 'info'"
+        [class.text-stone-900]="orderAlert()!.tone === 'info'"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700">Order update</p>
+            <p class="mt-2 text-lg font-semibold">{{ orderAlert()!.title }}</p>
+            <p class="mt-2 text-sm leading-6">{{ orderAlert()!.message }}</p>
+          </div>
+
+          <button
+            type="button"
+            (click)="dismissOrderAlert()"
+            class="rounded-full border border-current/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] transition hover:bg-black/5"
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (cartMessage()) {
+    <div class="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
+      <div
+        class="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 shadow-2xl backdrop-blur"
+        [class.border-emerald-200]="cartMessage()!.tone === 'success'"
+        [class.bg-emerald-50/95]="cartMessage()!.tone === 'success'"
+        [class.text-emerald-900]="cartMessage()!.tone === 'success'"
+        [class.border-stone-200]="cartMessage()!.tone === 'info'"
+        [class.bg-white/95]="cartMessage()!.tone === 'info'"
+        [class.text-stone-900]="cartMessage()!.tone === 'info'"
+      >
+        <span
+          class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
+          [class.bg-emerald-600]="cartMessage()!.tone === 'success'"
+          [class.text-white]="cartMessage()!.tone === 'success'"
+          [class.bg-stone-900]="cartMessage()!.tone === 'info'"
+          [class.text-white]="cartMessage()!.tone === 'info'"
+        >
+          {{ cartMessage()!.tone === 'success' ? '+' : '-' }}
+        </span>
+        <p class="text-sm font-semibold">{{ cartMessage()!.text }}</p>
+      </div>
+    </div>
+  }
+
+  @if (showBackToTop()) {
+    <button
+      type="button"
+      (click)="scrollToTop()"
+      class="fixed bottom-24 right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full bg-amber-600 text-lg font-bold text-black shadow-2xl shadow-stone-400/40 transition hover:bg-stone-700 sm:bottom-6 sm:right-6"
+      aria-label="Back to top"
+    >
+      ↑
+    </button>
+  }
+
+  <footer class="border-t border-stone-200 bg-stone-950 text-stone-200">
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-8 md:grid-cols-2 xl:grid-cols-3 lg:px-6">
+      <div class="xl:col-span-1">
+        <div class="flex items-center gap-3">
+          <img [src]="cafeProfile().logoUrl" [alt]="cafeProfile().name + ' logo'" class="h-12 w-12 rounded-full border border-white/10 bg-white object-cover p-1" />
+          <p class="font-serif text-xl">{{ cafeProfile().name }}</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-400">Collection</p>
+        <p class="mt-2 text-sm">{{ cafeProfile().collectionWindow }}</p>
+        <p class="mt-1 text-sm">{{ cafeProfile().address }}</p>
+        <p class="mt-1 text-sm">{{ cafeProfile().neighbourhood }}</p>
+      </div>
+
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-400">Quick Access</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <a routerLink="/menu" class="rounded-full border border-white/10 px-3 py-2 text-sm text-stone-200">Menu</a>
+          <a routerLink="/specials" class="rounded-full border border-white/10 px-3 py-2 text-sm text-stone-200">Specials</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

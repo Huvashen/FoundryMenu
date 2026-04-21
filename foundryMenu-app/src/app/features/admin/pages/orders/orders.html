@@ -1,0 +1,129 @@
+<section class="grid w-full min-w-0 gap-4 sm:gap-6">
+  <div class="w-full min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:rounded-[1.75rem] sm:p-6">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Admin orders</p>
+        <h1 class="mt-2 font-serif text-[2rem] leading-none text-stone-900 sm:text-4xl">Customer collection queue</h1>
+      </div>
+
+      <div class="admin-orders-filter-row -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
+        @for (filter of filters; track filter.value) {
+          <button
+            type="button"
+            (click)="setActiveFilter(filter.value)"
+            [class]="
+              activeFilter() === filter.value
+                ? 'whitespace-nowrap rounded-full bg-stone-900 px-4 py-2 text-sm font-semibold text-white'
+                : 'whitespace-nowrap rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700'
+            "
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (adminNotice(); as notice) {
+      <div
+        class="mt-5 rounded-2xl border px-4 py-3 text-sm font-medium"
+        [class]="
+          notice.type === 'success'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            : 'border-rose-200 bg-rose-50 text-rose-800'
+        "
+      >
+        {{ notice.message }}
+      </div>
+    }
+  </div>
+
+  <div class="grid w-full min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <article class="min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:p-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Live queue</p>
+      <p class="mt-3 text-2xl font-semibold text-stone-900 sm:text-3xl">{{ queueStats().total }}</p>
+    </article>
+    <article class="min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:p-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Pending</p>
+      <p class="mt-3 text-2xl font-semibold text-stone-900 sm:text-3xl">{{ queueStats().pending }}</p>
+    </article>
+    <article class="min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:p-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">In progress</p>
+      <p class="mt-3 text-2xl font-semibold text-stone-900 sm:text-3xl">{{ queueStats().inProgress }}</p>
+    </article>
+    <article class="min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:p-5">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Ready to collect</p>
+      <p class="mt-3 text-2xl font-semibold text-emerald-700 sm:text-3xl">{{ queueStats().ready }}</p>
+    </article>
+  </div>
+
+  <div class="grid w-full min-w-0 gap-5">
+    @if (filteredOrders().length === 0) {
+      <div class="rounded-[1.75rem] border border-dashed border-stone-300 bg-white/80 px-6 py-10 text-center shadow-lg shadow-stone-200/40">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-stone-500">No orders</p>
+      </div>
+    }
+
+    @for (order of filteredOrders(); track order.id) {
+      <article class="admin-order-card w-full min-w-0 rounded-[1.5rem] bg-white p-4 shadow-lg shadow-stone-200/60 sm:rounded-[1.75rem] sm:p-6">
+        <div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Order #{{ order.id }}</p>
+            <h2 class="mt-2 break-words text-xl font-semibold text-stone-900 sm:text-2xl">{{ order.customerName }}</h2>
+            <div class="mt-2 flex flex-col gap-1 text-sm text-stone-600">
+              <span class="break-all">{{ order.phoneNumber }}</span>
+              <span>Collection {{ order.collectionTime }}</span>
+            </div>
+            <p class="mt-1 text-sm text-stone-500">{{ order.createdAt | date : 'MMM d, y | HH:mm' }}</p>
+          </div>
+
+          <div class="flex w-full flex-col gap-3 sm:max-w-[16rem] xl:w-[15rem] xl:items-stretch">
+            <span class="flex w-full items-center justify-center rounded-full bg-stone-100 px-4 py-2 text-center text-sm font-semibold text-stone-900 xl:w-auto">
+              {{ statusLabels[displayStatus(order.id, order.status)] }}
+            </span>
+            <select
+              class="w-full rounded-full border border-stone-300 bg-white px-4 py-2 text-left text-sm font-semibold text-stone-800 outline-none transition focus:border-amber-500"
+              [ngModel]="displayStatus(order.id, order.status)"
+              [disabled]="isUpdating(order.id)"
+              (ngModelChange)="updateStatus(order.id, $event)"
+            >
+              @for (status of statusOptions; track status) {
+                <option [ngValue]="status">{{ statusLabels[status] }}</option>
+              }
+            </select>
+            @if (isUpdating(order.id)) {
+              <p class="text-xs font-medium uppercase tracking-[0.18em] text-amber-700">Saving status...</p>
+            }
+          </div>
+        </div>
+
+        <div class="mt-5 grid gap-4 xl:grid-cols-[1fr_260px]">
+          <div class="space-y-3">
+            @for (item of order.items; track item.productId) {
+              <div class="flex flex-col gap-2 rounded-2xl border border-stone-200 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="min-w-0">
+                  <p class="break-words font-semibold text-stone-900">{{ item.productName }}</p>
+                  <p class="text-sm text-stone-500">{{ item.quantity }} x {{ item.unitPrice | currency : 'ZAR' : 'symbol-narrow' }}</p>
+                </div>
+                <p class="font-semibold text-stone-900 sm:text-right">{{ item.totalPrice | currency : 'ZAR' : 'symbol-narrow' }}</p>
+              </div>
+            }
+          </div>
+
+          <div class="rounded-2xl bg-stone-100 p-4">
+            <p class="text-xs uppercase tracking-[0.2em] text-stone-500">Summary</p>
+            <div class="mt-4 flex items-center justify-between text-sm text-stone-700">
+              <span>Total</span>
+              <span class="font-semibold">{{ order.totalAmount | currency : 'ZAR' : 'symbol-narrow' }}</span>
+            </div>
+            @if (order.notes) {
+              <div class="mt-4 rounded-2xl bg-white p-4 text-sm text-stone-700">
+                <p class="font-semibold text-stone-900">Notes</p>
+                <p class="mt-2">{{ order.notes }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>

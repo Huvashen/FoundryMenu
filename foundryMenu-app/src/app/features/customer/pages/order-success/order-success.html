@@ -1,0 +1,102 @@
+<section class="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+  <article class="rounded-[2rem] bg-stone-950 px-5 py-6 text-white shadow-2xl shadow-stone-300/40 sm:px-6 sm:py-8 lg:px-8">
+    <span class="inline-flex rounded-full bg-emerald-400 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-stone-950">
+      Order sent
+    </span>
+    <h1 class="mt-5 font-serif text-3xl leading-tight sm:text-4xl lg:text-5xl">
+      The cafe has your collection order.
+    </h1>
+
+    @if (order()) {
+      <p class="mt-4 max-w-2xl text-sm leading-6 text-stone-300">
+        Reference <span class="font-semibold text-white">#{{ order()!.id }}</span> for
+        <span class="font-semibold text-white">{{ order()!.customerName }}</span>. Current status:
+        <span class="font-semibold text-amber-300">{{ statusLabels[order()!.status] }}</span>.
+      </p>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-stone-400">
+        Keep this page open or take note of the order number for collection at the counter.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        @for (step of orderSteps; track step.status) {
+          <div
+            class="rounded-2xl border p-4"
+            [class.border-amber-400]="stepIndex(order()!.status) >= step.index"
+            [class.bg-amber-400/10]="stepIndex(order()!.status) >= step.index"
+            [class.border-white/10]="stepIndex(order()!.status) < step.index"
+          >
+            <p class="text-sm font-semibold">{{ step.label }}</p>
+            <p class="mt-2 text-xs text-stone-300">{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="mt-4 text-sm text-stone-300">No recent customer order could be found.</p>
+    }
+  </article>
+
+  <aside class="rounded-[2rem] border border-stone-200 bg-white/90 p-5 shadow-xl shadow-stone-200/50 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Order details</p>
+
+    @if (order()) {
+      <div class="mt-5 grid gap-3 rounded-[1.5rem] bg-stone-50 p-4 text-sm text-stone-700">
+        <div class="flex items-center justify-between gap-3">
+          <span>Collection time</span>
+          <span class="font-semibold">{{ order()!.collectionTime }}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>Phone</span>
+          <span class="font-semibold">{{ order()!.phoneNumber }}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span>Total</span>
+          <span class="font-semibold">{{ order()!.totalAmount | currency : 'ZAR' : 'symbol-narrow' }}</span>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        @for (item of order()!.items; track item.productId) {
+          <div class="flex items-center justify-between rounded-2xl border border-stone-200 px-4 py-3">
+            <div>
+              <p class="font-semibold text-stone-900">{{ item.productName }}</p>
+              <p class="text-sm text-stone-500">{{ item.quantity }} item(s)</p>
+            </div>
+            <p class="font-semibold text-stone-900">{{ item.totalPrice | currency : 'ZAR' : 'symbol-narrow' }}</p>
+          </div>
+        }
+      </div>
+
+      @if (order()!.notes) {
+        <div class="mt-5 rounded-2xl bg-amber-50 p-4 text-sm text-stone-700">
+          <p class="font-semibold text-amber-900">Customer notes</p>
+          <p class="mt-2">{{ order()!.notes }}</p>
+        </div>
+      }
+    }
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-3">
+        <a
+          routerLink="/orders"
+          class="rounded-full border border-stone-300 px-5 py-3 text-center text-sm font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800"
+        >
+          View My Orders
+        </a>
+        <a
+          routerLink="/menu"
+          class="rounded-full bg-stone-900 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-stone-700"
+        >
+          Order More Items
+        </a>
+        <a
+          routerLink="/specials"
+          class="rounded-full border border-stone-300 px-5 py-3 text-center text-sm font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800"
+        >
+          Browse Specials
+        </a>
+    </div>
+
+    <div class="mt-5 rounded-2xl bg-stone-100 p-4 text-sm leading-6 text-stone-700">
+      If the cafe needs to make an item substitution, staff can update the order from the admin portal before collection.
+    </div>
+  </aside>
+</section>

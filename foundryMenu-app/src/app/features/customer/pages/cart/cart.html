@@ -1,0 +1,124 @@
+<section class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+  <article class="rounded-[2rem] border border-stone-200 bg-white/90 p-5 shadow-xl shadow-stone-200/50 sm:p-6">
+    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Your order</p>
+        <h1 class="mt-2 font-serif text-3xl text-stone-900 sm:text-4xl">Cart</h1>
+      </div>
+
+      @if (itemCount() > 0) {
+        <button
+          type="button"
+          (click)="clearCart()"
+          class="rounded-full border border-stone-300 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-red-300 hover:text-red-700"
+        >
+          Clear cart
+        </button>
+      }
+    </div>
+
+    @if (items().length === 0) {
+      <div class="mt-8 rounded-[1.75rem] bg-stone-100 p-8 text-center">
+        <h2 class="font-serif text-3xl text-stone-900">No items yet</h2>
+        <p class="mt-3 text-sm leading-6 text-stone-600">
+          Start with the menu or today&apos;s specials, then come back here to review the collection order.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            routerLink="/menu"
+            class="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700"
+          >
+            Browse Menu
+          </a>
+          <a
+            routerLink="/specials"
+            class="rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-amber-500 hover:text-amber-800"
+          >
+            View Specials
+          </a>
+        </div>
+      </div>
+    } @else {
+        <div class="mt-6 space-y-4">
+          @for (item of items(); track item.productId) {
+          <article class="grid gap-4 rounded-[1.5rem] border border-stone-200 bg-stone-50 p-4 sm:p-5 md:grid-cols-[140px_1fr]">
+            <img [src]="item.imageUrl" [alt]="item.name" class="h-40 w-full rounded-[1.25rem] object-cover md:h-32" />
+
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                <div>
+                  <h2 class="text-xl font-semibold text-stone-900">{{ item.name }}</h2>
+                  <p class="mt-1 text-sm text-stone-500">
+                    {{ item.unitPrice | currency : 'ZAR' : 'symbol-narrow' }} each
+                  </p>
+                </div>
+                <p class="text-lg font-semibold text-stone-900">
+                  {{ item.lineTotal | currency : 'ZAR' : 'symbol-narrow' }}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center rounded-full border border-stone-300 bg-white">
+                  <button
+                    type="button"
+                    (click)="decrease(item.productId)"
+                    class="px-4 py-2 text-lg font-semibold text-stone-700"
+                  >
+                    -
+                  </button>
+                  <span class="min-w-12 px-3 text-center text-sm font-semibold text-stone-900">
+                    {{ item.quantity }}
+                  </span>
+                  <button
+                    type="button"
+                    (click)="increase(item.productId)"
+                    class="px-4 py-2 text-lg font-semibold text-stone-700"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  (click)="remove(item.productId)"
+                  class="text-sm font-semibold text-red-700 transition hover:text-red-500"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </article>
+
+  <aside class="rounded-[2rem] bg-stone-950 p-5 text-white shadow-2xl shadow-stone-300/40 sm:p-6 lg:sticky lg:top-24 lg:self-start">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-300">Collection summary</p>
+    <div class="mt-6 space-y-4">
+      <div class="flex items-center justify-between text-sm text-stone-300">
+        <span>Items</span>
+        <span>{{ itemCount() }}</span>
+      </div>
+      <div class="flex items-center justify-between text-sm text-stone-300">
+        <span>Subtotal</span>
+        <span>{{ subtotal() | currency : 'ZAR' : 'symbol-narrow' }}</span>
+      </div>
+      <div class="flex items-center justify-between border-t border-white/10 pt-4 text-lg font-semibold text-white">
+        <span>Total</span>
+        <span>{{ total() | currency : 'ZAR' : 'symbol-narrow' }}</span>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-[1.5rem] bg-white/5 p-4 text-sm leading-6 text-stone-300">
+      Payment is handled in store. The next step will be the collection checkout form and admin confirmation flow.
+    </div>
+
+    <a
+      routerLink="/checkout"
+      class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-amber-500 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+    >
+      Continue to Checkout
+    </a>
+  </aside>
+</section>

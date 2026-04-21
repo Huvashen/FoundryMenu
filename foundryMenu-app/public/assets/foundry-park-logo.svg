@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="56" fill="#070707"/>
+  <circle cx="256" cy="256" r="196" stroke="#E8E3D7" stroke-width="6"/>
+  <circle cx="256" cy="256" r="182" stroke="#E8E3D7" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M179 180C209 165 251 162 294 171C331 179 358 197 372 222C350 204 327 193 301 187C266 178 227 178 192 185L179 180Z" fill="#F5F1E7"/>
+  <path d="M318 179C343 180 370 194 386 217C397 233 400 250 392 264C386 275 374 283 359 285C371 272 374 256 368 240C362 223 348 205 329 191L318 179Z" fill="#F5F1E7"/>
+  <path d="M238 132C254 144 257 158 247 175C260 165 267 154 266 143C266 133 259 123 246 112L238 132Z" fill="#F5F1E7"/>
+  <path d="M269 125C286 140 289 157 278 176C292 166 299 153 299 138C299 128 291 117 276 106L269 125Z" fill="#F5F1E7"/>
+  <ellipse cx="245" cy="188" rx="74" ry="23" stroke="#F5F1E7" stroke-width="6"/>
+  <text x="256" y="304" text-anchor="middle" fill="#F5F1E7" font-size="44" font-family="Georgia, 'Times New Roman', serif" letter-spacing="2">FOUNDRY PARK</text>
+  <text x="256" y="352" text-anchor="middle" fill="#C7A54B" font-size="20" font-family="Arial, Helvetica, sans-serif" letter-spacing="6">COFFEE CAFE DELI</text>
+</svg>

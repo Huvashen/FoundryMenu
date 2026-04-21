@@ -1,0 +1,48 @@
+# Dependencies and package caches
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+
+# Angular build output and cache
+dist/
+.angular/
+
+# .NET build output
+bin/
+obj/
+api-build-check/
+api-build-check-azure/
+
+# Local .NET/NuGet tooling folders created for sandboxed builds
+.appdata/
+.dotnet/
+.nuget/
+.templateengine/
+
+# Local database files
+*.db
+*.db-shm
+*.db-wal
+
+# Runtime uploads and local generated files
+FoundryMenu.Api/uploads/*
+!FoundryMenu.Api/uploads/.gitkeep
+
+# Logs
+*.log
+api-start.*.log
+
+# Older generated quote copy kept locally if Word locks it during regeneration
+business-docs/word-docs/CLIENT-QUOTE.docx
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+!.env.example

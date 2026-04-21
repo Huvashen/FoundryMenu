@@ -1,0 +1,161 @@
+<section class="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+  <article class="rounded-[1.75rem] bg-white p-5 shadow-lg shadow-stone-200/60 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Brand settings</p>
+    <h1 class="mt-2 font-serif text-3xl text-stone-900 sm:text-4xl">Cafe identity and contact details</h1>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-stone-600">
+      Update the name, customer-facing messaging, collection information, and base brand colours used across the site.
+    </p>
+
+    <form class="mt-8 grid gap-4" (ngSubmit)="saveSettings()" #settingsForm="ngForm">
+      <div class="grid gap-4 lg:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Cafe name</span>
+          <input type="text" name="name" [(ngModel)]="draft.name" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Tagline</span>
+          <input type="text" name="tagline" [(ngModel)]="draft.tagline" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+      </div>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">Short description</span>
+        <textarea name="description" [(ngModel)]="draft.description" rows="3" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500"></textarea>
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">Story / about text</span>
+        <textarea name="shortStory" [(ngModel)]="draft.shortStory" rows="4" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500"></textarea>
+      </label>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Phone number</span>
+          <input type="text" name="phoneNumber" [(ngModel)]="draft.phoneNumber" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Neighbourhood</span>
+          <input type="text" name="neighbourhood" [(ngModel)]="draft.neighbourhood" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+      </div>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">Logo URL</span>
+        <input type="text" name="logoUrl" [(ngModel)]="draft.logoUrl" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">Address</span>
+        <input type="text" name="address" [(ngModel)]="draft.address" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+      </label>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Collection window</span>
+          <input type="text" name="collectionWindow" [(ngModel)]="draft.collectionWindow" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Pickup lead time</span>
+          <input type="text" name="pickupLeadTime" [(ngModel)]="draft.pickupLeadTime" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+        </label>
+      </div>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">Collection policy</span>
+        <textarea name="collectionPolicy" [(ngModel)]="draft.collectionPolicy" rows="3" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500"></textarea>
+      </label>
+
+      <label class="grid gap-2">
+        <span class="text-sm font-semibold text-stone-700">WhatsApp helper label</span>
+        <input type="text" name="whatsappLabel" [(ngModel)]="draft.whatsappLabel" required class="rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3 outline-none focus:border-amber-500" />
+      </label>
+
+      <div class="grid gap-4 lg:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Primary color</span>
+          <div class="flex items-center gap-3 rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3">
+            <input type="color" name="primaryColor" [(ngModel)]="draft.primaryColor" class="h-10 w-12 rounded-lg border-0 bg-transparent p-0" />
+            <input type="text" [ngModel]="draft.primaryColor" (ngModelChange)="draft.primaryColor = $event" name="primaryColorHex" class="min-w-0 flex-1 bg-transparent outline-none" />
+          </div>
+        </label>
+
+        <label class="grid gap-2">
+          <span class="text-sm font-semibold text-stone-700">Accent color</span>
+          <div class="flex items-center gap-3 rounded-2xl border border-stone-300 bg-stone-50 px-4 py-3">
+            <input type="color" name="accentColor" [(ngModel)]="draft.accentColor" class="h-10 w-12 rounded-lg border-0 bg-transparent p-0" />
+            <input type="text" [ngModel]="draft.accentColor" (ngModelChange)="draft.accentColor = $event" name="accentColorHex" class="min-w-0 flex-1 bg-transparent outline-none" />
+          </div>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" [disabled]="settingsForm.invalid || saving()" class="rounded-full bg-stone-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-700 disabled:bg-stone-400">
+          {{ saving() ? 'Saving...' : 'Save Settings' }}
+        </button>
+        <button type="button" (click)="resetSettings()" class="rounded-full border border-stone-300 px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-500">
+          Reset
+        </button>
+      </div>
+
+      @if (saveMessage()) {
+        <div class="rounded-2xl bg-emerald-50 p-4 text-sm text-emerald-800">
+          {{ saveMessage() }}
+        </div>
+      }
+
+      @if (saveError()) {
+        <div class="rounded-2xl bg-rose-50 p-4 text-sm text-rose-800">
+          {{ saveError() }}
+        </div>
+      }
+    </form>
+  </article>
+
+  <article class="rounded-[1.75rem] bg-white p-5 shadow-lg shadow-stone-200/60 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Live preview</p>
+    <h2 class="mt-2 font-serif text-2xl text-stone-900 sm:text-3xl">How the cafe currently presents itself</h2>
+
+    <div class="mt-6 overflow-hidden rounded-[1.75rem] border border-stone-200">
+      <div class="p-6 text-white" [style.background]="draft.primaryColor">
+        <div class="flex items-center gap-4">
+          <img [src]="draft.logoUrl" [alt]="draft.name + ' logo'" class="h-14 w-14 rounded-full border border-white/15 bg-white object-cover p-1 sm:h-16 sm:w-16" />
+          <div>
+            <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em]" [style.background]="draft.accentColor" [style.color]="draft.primaryColor">
+              Brand preview
+            </span>
+            <h3 class="mt-4 font-serif text-3xl sm:text-4xl">{{ draft.name }}</h3>
+          </div>
+        </div>
+        <p class="mt-2 text-sm text-white/80">{{ draft.tagline }}</p>
+      </div>
+
+      <div class="space-y-4 bg-stone-50 p-6">
+        <div class="rounded-2xl bg-white p-4">
+          <p class="text-sm font-semibold text-stone-900">Customer description</p>
+          <p class="mt-2 text-sm leading-6 text-stone-600">{{ draft.description }}</p>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2">
+          <div class="rounded-2xl bg-white p-4">
+            <p class="text-sm font-semibold text-stone-900">Collection</p>
+            <p class="mt-2 text-sm text-stone-600">{{ draft.collectionWindow }}</p>
+            <p class="mt-1 text-sm text-stone-500">{{ draft.pickupLeadTime }}</p>
+          </div>
+          <div class="rounded-2xl bg-white p-4">
+            <p class="text-sm font-semibold text-stone-900">Contact</p>
+            <p class="mt-2 text-sm text-stone-600">{{ draft.phoneNumber }}</p>
+            <p class="mt-1 text-sm text-stone-500">{{ draft.address }}</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl p-4" [style.background]="draft.accentColor + '22'">
+          <p class="text-sm font-semibold text-stone-900">WhatsApp helper</p>
+          <p class="mt-2 text-sm text-stone-700">{{ draft.whatsappLabel }}</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>

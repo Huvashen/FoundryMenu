@@ -1,0 +1,185 @@
+<section class="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">
+  <article class="overflow-hidden rounded-[2rem] bg-stone-950 px-5 py-6 text-white shadow-2xl shadow-stone-300/40 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+      <img [src]="cafeProfile().logoUrl" [alt]="cafeProfile().name + ' logo'" class="h-14 w-14 rounded-full border border-white/10 bg-white object-cover p-1 sm:h-16 sm:w-16" />
+    </div>
+    <h1 class="mt-5 max-w-2xl font-serif text-3xl leading-tight sm:text-4xl lg:text-6xl">
+      Order ahead for collection.
+    </h1>
+    <p class="mt-4 max-w-2xl text-sm leading-7 text-stone-300 sm:text-base lg:text-lg">
+      {{ cafeProfile().shortStory }}
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        routerLink="/menu"
+        class="rounded-full bg-amber-500 px-5 py-3 text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+      >
+        Browse Full Menu
+      </a>
+      <a
+        routerLink="/specials"
+        class="rounded-full border border-stone-600 px-5 py-3 text-sm font-semibold text-white transition hover:border-amber-400 hover:text-amber-300"
+      >
+        See Today&apos;s Specials
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      @for (stat of cafeProfile().stats; track stat.label) {
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <p class="text-2xl font-semibold text-amber-300">{{ stat.value }}</p>
+          <p class="mt-1 text-sm text-stone-300">{{ stat.label }}</p>
+        </div>
+      }
+    </div>
+  </article>
+
+  <article class="rounded-[2rem] border border-stone-200 bg-white/90 p-5 shadow-xl shadow-amber-100/60 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Why this works</p>
+    <div class="mt-5 space-y-4">
+      @for (feature of cafeProfile().features; track feature.title) {
+        @if (feature.title !== 'Daily Specials Management') {
+          <div class="rounded-2xl bg-stone-50 p-4">
+            <h2 class="font-semibold text-stone-900">{{ feature.title }}</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-600">{{ feature.description }}</p>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="mt-4 rounded-2xl bg-stone-100 p-4">
+      <p class="text-sm font-semibold text-stone-900">Collection policy</p>
+      <p class="mt-2 text-sm leading-6 text-stone-700">
+        Place your order online, then collect and pay in store.
+      </p>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-2">
+      <div class="rounded-2xl bg-stone-50 p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">Collection details</p>
+        <div class="mt-3 space-y-2 text-sm text-stone-700">
+          <p>{{ cafeProfile().collectionWindow }}</p>
+          <p>{{ cafeProfile().address }}</p>
+          <p>{{ cafeProfile().phoneNumber }}</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-stone-50 p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">How to order</p>
+        <div class="mt-3 grid gap-2 text-sm text-stone-700">
+          <div class="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-stone-950">1</span>
+            <span>Browse the menu</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-stone-950">2</span>
+            <span>Place your order</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl bg-white px-3 py-2">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-stone-950">3</span>
+            <span>Collect and pay</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="mt-8 grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
+  <article class="rounded-[2rem] border border-stone-200 bg-white/90 p-5 shadow-xl shadow-stone-200/50 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Collection</p>
+    <h2 class="mt-2 font-serif text-2xl text-stone-900 sm:text-3xl">{{ cafeProfile().address }}</h2>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+      <div class="rounded-2xl bg-stone-50 p-4">
+        <p class="font-semibold text-stone-900">Neighbourhood</p>
+        <p class="mt-1 text-sm text-stone-700">{{ cafeProfile().neighbourhood }}</p>
+      </div>
+      <div class="rounded-2xl bg-stone-50 p-4">
+        <p class="font-semibold text-stone-900">Address</p>
+        <p class="mt-1 text-sm text-stone-700">{{ cafeProfile().address }}</p>
+      </div>
+      <div class="rounded-2xl bg-stone-50 p-4">
+        <p class="font-semibold text-stone-900">Pickup timing</p>
+        <p class="mt-1 text-sm text-stone-700">{{ cafeProfile().pickupLeadTime }}</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="rounded-[2rem] bg-stone-950 p-5 text-white shadow-2xl shadow-stone-300/40 sm:p-6">
+    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-300">Questions</p>
+    <div class="mt-5 space-y-4">
+      @for (faq of cafeProfile().faqs; track faq.question) {
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+          <h3 class="font-semibold text-white">{{ faq.question }}</h3>
+          <p class="mt-2 text-sm leading-6 text-stone-300">{{ faq.answer }}</p>
+        </div>
+      }
+    </div>
+  </article>
+</section>
+
+<section class="mt-8 rounded-[2rem] border border-stone-200 bg-white/85 p-5 shadow-xl shadow-stone-200/50 sm:p-6">
+  <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-amber-700">Featured</p>
+      <h2 class="mt-2 font-serif text-2xl text-stone-900 sm:text-3xl">Popular picks</h2>
+    </div>
+    <a routerLink="/menu" class="text-sm font-semibold text-amber-800 hover:text-amber-600">See all items</a>
+  </div>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    @for (product of featuredProducts().slice(0, 3); track product.id) {
+      <article class="overflow-hidden rounded-[1.75rem] border border-stone-200 bg-stone-50">
+        <img [src]="product.imageUrl" [alt]="product.name" class="h-52 w-full object-cover" />
+        <div class="p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500">{{ product.categoryName }}</p>
+              <h3 class="mt-2 text-xl font-semibold text-stone-900">{{ product.name }}</h3>
+            </div>
+            <span class="rounded-full bg-white px-3 py-1 text-sm font-semibold text-stone-900">
+              {{ product.price | currency : 'ZAR' : 'symbol-narrow' }}
+            </span>
+          </div>
+
+          <p class="mt-3 text-sm leading-6 text-stone-600">{{ product.description }}</p>
+
+          <button
+            type="button"
+            (click)="addToCart(product.id)"
+            class="mt-4 w-full rounded-full bg-stone-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-stone-700"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="mt-8 rounded-[2rem] bg-amber-500 px-5 py-6 text-stone-950 shadow-xl shadow-amber-200/60 sm:px-6 lg:px-8">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.2em]">Today&apos;s specials</p>
+      <h2 class="mt-2 font-serif text-2xl sm:text-3xl">Limited-time offers, ready for collection.</h2>
+    </div>
+    <a
+      routerLink="/specials"
+      class="inline-flex rounded-full bg-stone-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-stone-800"
+    >
+      Open Specials
+    </a>
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    @for (product of specials().slice(0, 4); track product.id) {
+      <div class="rounded-2xl bg-white/70 p-4">
+        <p class="text-sm font-semibold">{{ product.name }}</p>
+        <p class="mt-2 text-sm text-stone-700">
+          {{ (product.specialPrice ?? product.price) | currency : 'ZAR' : 'symbol-narrow' }}
+        </p>
+      </div>
+    }
+  </div>
+</section>
